@@ -873,11 +873,44 @@ a {
 }
 
 .reader-article-body p {
-  margin: 0 0 1.25em;
+  margin: 0 0 1.05em;
 }
 
 .reader-article-body p:last-child {
   margin-bottom: 0;
+}
+
+.reader-scene-break {
+  margin: 2em 0;
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+
+.reader-inline-figure {
+  margin: 2em auto;
+  max-width: 520px;
+  padding: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.reader-inline-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.reader-inline-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
 .reader-doc-heading {

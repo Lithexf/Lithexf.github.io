@@ -536,7 +536,30 @@
       blocks.forEach(function (block, idx) {
         var clean = block.trim();
         if (!clean) return;
-        if (idx === 0 && clean.length < 90 && !/[.!?]$/.test(clean)) {
+
+        var imgMatch = clean.match(/^\[IMAGE:\s*([^|\]]+?)(?:\s*\|\s*([^\]]+))?\]$/);
+        if (imgMatch) {
+          var fig = el('figure', 'reader-inline-figure');
+          var im = el('img', 'reader-inline-img');
+          im.loading = 'lazy';
+          im.src = imgMatch[1].trim();
+          im.alt = imgMatch[2] ? imgMatch[2].trim() : item.title;
+          fig.appendChild(im);
+          if (imgMatch[2]) {
+            fig.appendChild(el('figcaption', 'reader-inline-caption', imgMatch[2].trim()));
+          }
+          contentEl.appendChild(fig);
+          return;
+        }
+
+        if (clean === '***' || clean === '---') {
+          var brk = el('div', 'reader-scene-break', '*  *  *');
+          brk.setAttribute('aria-hidden', 'true');
+          contentEl.appendChild(brk);
+          return;
+        }
+
+        if (idx === 0 && clean.length < 110 && !/[.!?]$/.test(clean)) {
           contentEl.appendChild(el('h2', 'reader-doc-heading', clean));
         } else if (idx === blocks.length - 1 && clean.length < 90 && /\d{4}/.test(clean)) {
           contentEl.appendChild(el('p', 'reader-doc-signature', clean));
