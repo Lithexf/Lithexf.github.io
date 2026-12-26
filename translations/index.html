@@ -16,7 +16,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -73,11 +73,15 @@
             </div>
 
             <div class="search-bar" role="search">
+              <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
               <input
                 id="translations-search"
                 class="search-input"
                 type="search"
-                placeholder="Search translations by title, series, author, or quote…"
+                placeholder="Search here"
                 autocomplete="off"
                 aria-label="Search translations"
               >
@@ -121,7 +125,7 @@
     </div>
   </div>
 
-  <script src="translations.js"></script>
-  <script src="../app.js"></script>
+  <script src="translations.js?v=3"></script>
+  <script src="../app.js?v=3"></script>
 </body>
 </html>
