@@ -1,22 +1,23 @@
 /*
  * Translations & quotes shown on https://lithexf.github.io/translations/
  *
- * Add entries to window.LITHEXF_TRANSLATIONS whenever you're ready to publish
- * a translated work, chapter, or quote, then commit & push to main.
+ * Drop plain-text .txt files into `translations/texts/` and list them below,
+ * then commit & push to main. Loaded .txt files are cached automatically in
+ * browser memory + sessionStorage so reopening them is instant.
  */
 window.LITHEXF_TRANSLATIONS = [
   /*
-   * Example entry — copy & uncomment to publish:
+   * Example entry — copy & uncomment to publish a .txt translation:
    *
    * {
    *   title: 'Title of Work or Chapter',
-   *   kind: 'Light Novel · JP -> EN', // or 'Quote'
+   *   kind: 'Light Novel · JP -> EN', // or 'Quote', 'Excerpt'
    *   date: '2026-12',
    *   source: 'Original author / series name',
-   *   quote: 'Optional translated quote or short excerpt.',
+   *   quote: 'Optional short highlighted quote shown directly on the card.',
    *   note: 'Short context or translator note.',
-   *   url: 'https://...', // or a local page like 'chapter-1.html'
-   *   linkLabel: 'Read'
+   *   file: 'texts/example.txt',      // plain-text file in translations/texts/
+   *   linkLabel: 'Read'               // optional button label
    * }
    */
 ];

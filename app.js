@@ -231,6 +231,95 @@
     });
   }
 
+  /* ---- Plain-text (.txt) translation reader with in-memory + sessionStorage cache ---- */
+  var readerModal = document.getElementById('text-reader');
+  var readerTitle = document.getElementById('reader-title');
+  var readerMeta = document.getElementById('reader-meta');
+  var readerBody = document.getElementById('reader-body');
+  var readerRaw = document.getElementById('reader-raw');
+  var readerClose = document.getElementById('reader-close');
+  var readerFontDec = document.getElementById('reader-font-dec');
+  var readerFontInc = document.getElementById('reader-font-inc');
+  var readerBackdrop = readerModal ? readerModal.querySelector('.lightbox-backdrop') : null;
+  var txtMemCache = Object.create(null);
+  var readerFontPx = 16;
+
+  function setReaderFont(px) {
+    readerFontPx = Math.max(13, Math.min(24, px));
+    if (readerBody) readerBody.style.fontSize = readerFontPx + 'px';
+  }
+
+  function closeTextReader() {
+    if (!readerModal || readerModal.hidden) return;
+    readerModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function loadTextFile(filePath, callback) {
+    if (Object.prototype.hasOwnProperty.call(txtMemCache, filePath)) {
+      callback(null, txtMemCache[filePath], true);
+      return;
+    }
+    var storageKey = 'lithexf-txt-cache:' + filePath;
+    try {
+      var cached = sessionStorage.getItem(storageKey);
+      if (typeof cached === 'string') {
+        txtMemCache[filePath] = cached;
+        callback(null, cached, true);
+        return;
+      }
+    } catch (e) {}
+
+    fetch(filePath)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        txtMemCache[filePath] = text;
+        try {
+          sessionStorage.setItem(storageKey, text);
+        } catch (e) {}
+        callback(null, text, false);
+      })
+      .catch(function (err) {
+        callback(err, '', false);
+      });
+  }
+
+  function openTextReader(item) {
+    if (!readerModal || !readerBody) return;
+    if (readerTitle) readerTitle.textContent = item.title || 'Translation';
+    if (readerMeta) readerMeta.textContent = item.source || item.file || '';
+    if (readerRaw && item.file) {
+      readerRaw.href = item.file;
+      readerRaw.hidden = false;
+    } else if (readerRaw) {
+      readerRaw.hidden = true;
+    }
+    setReaderFont(readerFontPx);
+    readerBody.textContent = 'Loading text...';
+    readerModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    loadTextFile(item.file, function (err, text) {
+      if (!readerBody) return;
+      if (err) {
+        readerBody.textContent = 'Could not load ' + item.file + ' (' + err.message + ').';
+      } else {
+        readerBody.textContent = text;
+      }
+    });
+  }
+
+  if (readerClose) readerClose.addEventListener('click', closeTextReader);
+  if (readerBackdrop) readerBackdrop.addEventListener('click', closeTextReader);
+  if (readerFontDec) readerFontDec.addEventListener('click', function () { setReaderFont(readerFontPx - 1); });
+  if (readerFontInc) readerFontInc.addEventListener('click', function () { setReaderFont(readerFontPx + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeTextReader();
+  });
+
   function renderTranslations() {
     var container = document.getElementById('translations-list');
     var countEl = document.getElementById('translations-count');
@@ -250,7 +339,7 @@
         el(
           'p',
           'empty-desc',
-          'Translated works, chapters, excerpts, and quotes will be collected on this page as they are uploaded.'
+          'Plain-text (.txt) translated works, chapters, excerpts, and quotes will appear here as they are added to translations/texts/.'
         )
       );
       var back = el('a', 'btn btn-secondary btn-sm', '← Back to Projects');
@@ -278,15 +367,29 @@
         card.appendChild(bq);
       }
       if (item.note) card.appendChild(el('p', 'project-summary', item.note));
-      if (item.url) {
+      if (item.file || item.url) {
         var links = el('div', 'project-links');
-        var btn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
-        btn.href = item.url;
-        if (/^https?:\/\//.test(item.url)) {
-          btn.target = '_blank';
-          btn.rel = 'noopener noreferrer';
+        if (item.file) {
+          var readBtn = el('button', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+          readBtn.type = 'button';
+          readBtn.addEventListener('click', function () {
+            openTextReader(item);
+          });
+          links.appendChild(readBtn);
+
+          var dlBtn = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
+          dlBtn.href = item.file;
+          dlBtn.setAttribute('download', '');
+          links.appendChild(dlBtn);
+        } else if (item.url) {
+          var btn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+          btn.href = item.url;
+          if (/^https?:\/\//.test(item.url)) {
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+          }
+          links.appendChild(btn);
         }
-        links.appendChild(btn);
         card.appendChild(links);
       }
       grid.appendChild(card);

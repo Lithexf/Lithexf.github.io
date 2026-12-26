@@ -15,11 +15,12 @@ Personal showcase website for **Lithexf**, hosted for free on **GitHub Pages** a
 Lithexf.github.io
 ├── index.html          home page & featured projects
 ├── styles.css          dark/light theme styling
-├── app.js              renders project & translation cards, theme toggle
+├── app.js              renders project & translation cards, cached .txt reader, theme toggle
 ├── projects.js         <-- edit this file to add or update projects
 └── translations/
     ├── index.html      translations landing page (/translations/)
-    └── translations.js <-- edit this file to publish translated works & quotes
+    ├── translations.js <-- edit this file to list published .txt translations & quotes
+    └── texts/          <-- drop plain-text (.txt) translation files here
 ```
 
 ## How to add a new project

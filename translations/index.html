@@ -75,6 +75,26 @@
     </div>
   </footer>
 
+  <!-- Plain-text (.txt) reader modal with local session caching -->
+  <div id="text-reader" class="lightbox" role="dialog" aria-modal="true" aria-label="Translation reader" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="reader-dialog">
+      <div class="reader-bar">
+        <div class="reader-heading">
+          <span id="reader-title" class="reader-title"></span>
+          <span id="reader-meta" class="reader-meta"></span>
+        </div>
+        <div class="reader-controls">
+          <button id="reader-font-dec" class="reader-ctrl-btn" type="button" aria-label="Decrease font size" title="Smaller text">A-</button>
+          <button id="reader-font-inc" class="reader-ctrl-btn" type="button" aria-label="Increase font size" title="Larger text">A+</button>
+          <a id="reader-raw" class="reader-ctrl-btn" href="#" download title="Download plain .txt">TXT</a>
+          <button id="reader-close" class="lightbox-close" type="button" aria-label="Close reader">&times;</button>
+        </div>
+      </div>
+      <div id="reader-body" class="reader-body"></div>
+    </div>
+  </div>
+
   <script src="translations.js"></script>
   <script src="../app.js"></script>
 </body>
