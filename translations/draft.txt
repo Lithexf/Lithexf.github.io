@@ -1,0 +1,10 @@
+# Translations Draft / Links Queue
+#
+# Paste X/Twitter links, notes, or source URLs below whenever you want to queue
+# a translation to be extracted and published later.
+# (This file is not displayed on the live website.)
+#
+# Format example:
+# - https://x.com/ogblynz/status/...  |  Title / Author / Notes
+# ------------------------------------------------------------------------------
+
