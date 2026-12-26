@@ -704,6 +704,26 @@ a {
   min-width: 0;
 }
 
+.achievement-banner {
+  margin: 0 0 32px;
+  padding: 0;
+}
+
+.achievement-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.achievement-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 .search-bar {
   position: relative;
   display: flex;
