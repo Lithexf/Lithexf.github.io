@@ -25,23 +25,28 @@ window.LITHEXF_PROJECTS = [
       label: 'Releases',
       url: 'https://github.com/Lithexf/BeyondStats/releases'
     },
-    screenshots: [
-      {
-        label: 'Overview',
-        src: 'assets/beyondstats/overview.png',
-        alt: 'BeyondStats Overview screen on PocketBook'
-      },
-      {
-        label: 'Streak',
-        src: 'assets/beyondstats/streak.png',
-        alt: 'BeyondStats Streak heatmap screen on PocketBook'
-      },
-      {
-        label: 'Calendar',
-        src: 'assets/beyondstats/calendar.png',
-        alt: 'BeyondStats Calendar history screen on PocketBook'
-      }
-    ]
+    pipeline: {
+      title: 'Why BeyondStats vs. BetterStats',
+      badge: 'Fork + 110 commits',
+      steps: [
+        {
+          title: 'Battery-Friendly Background Tracking',
+          detail: '99.9% overnight deep sleep · 0 idle wakeups · buffered page-turn detection'
+        },
+        {
+          title: 'Completed Shelf & Prior-Time Estimator',
+          detail: 'cover grid · full book details · calendar days · estimates pre-install reading'
+        },
+        {
+          title: 'Accurate Per-Book Sessions & Totals',
+          detail: '>= 1 min sessions · <= 5 min break merge · Streak & Completed hours match'
+        },
+        {
+          title: 'Offline-First, Hardened & Private',
+          detail: 'zero telemetry · check-only GitHub notifier · auto BetterStats DB migration'
+        }
+      ]
+    }
   },
   {
     id: 'jap-auto-tlswarm',
@@ -83,25 +88,3 @@ window.LITHEXF_PROJECTS = [
     }
   }
 ];
-
-/*
- * Template for adding another project later:
- *
- * {
- *   id: 'my-next-app',
- *   name: 'My Next App',
- *   category: 'Utility',
- *   status: 'Active',
- *   tagline: 'Short one-line summary.',
- *   summary: 'Two sentences explaining what it does and why it exists.',
- *   highlights: [
- *     'First key feature.',
- *     'Second key feature.'
- *   ],
- *   tags: ['Python', 'SQLite'],
- *   repoUrl: 'https://github.com/Lithexf/my-next-app',
- *   screenshots: [
- *     { label: 'Main', src: 'assets/my-next-app/main.png', alt: 'My Next App screenshot' }
- *   ]
- * }
- */
