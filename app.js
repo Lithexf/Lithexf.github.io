@@ -323,94 +323,252 @@
   function renderTranslations() {
     var container = document.getElementById('translations-list');
     var countEl = document.getElementById('translations-count');
+    var tocNav = document.getElementById('translations-toc');
+    var tocCount = document.getElementById('toc-count');
+    var tocDetails = document.getElementById('toc-details');
+    var searchInput = document.getElementById('translations-search');
+    var searchClear = document.getElementById('translations-search-clear');
     if (!container) return;
 
-    var items = Array.isArray(window.LITHEXF_TRANSLATIONS) ? window.LITHEXF_TRANSLATIONS : [];
-    if (countEl) {
-      countEl.textContent = items.length === 0
-        ? 'Coming soon'
-        : items.length + (items.length === 1 ? ' entry' : ' entries');
+    var allItems = Array.isArray(window.LITHEXF_TRANSLATIONS) ? window.LITHEXF_TRANSLATIONS : [];
+
+    if (tocDetails && window.matchMedia && window.matchMedia('(max-width: 860px)').matches) {
+      tocDetails.open = false;
     }
 
-    if (items.length === 0) {
-      var box = el('div', 'empty-state');
-      box.appendChild(el('h3', 'empty-title', 'Nothing published here yet'));
-      box.appendChild(
-        el(
-          'p',
-          'empty-desc',
-          'Plain-text (.txt) translated works, chapters, excerpts, and quotes will appear here as they are added to translations/texts/.'
-        )
-      );
-      var back = el('a', 'btn btn-secondary btn-sm', '← Back to Projects');
-      back.href = '../#projects';
-      box.appendChild(back);
-      container.appendChild(box);
-      return;
+    function entryAnchorId(item, idx) {
+      return 'entry-' + (item.id || String(idx + 1));
     }
 
-    var grid = el('div', 'translations-grid');
-    items.forEach(function (item) {
-      var card = el('article', 'translation-card');
-      var meta = el('div', 'project-meta');
-      if (item.kind) meta.appendChild(el('span', 'project-category', item.kind));
-      if (item.date) {
-        var st = el('span', 'project-status');
-        st.textContent = item.date;
-        meta.appendChild(st);
+    function matchesQuery(item, tokens) {
+      if (tokens.length === 0) return true;
+      var haystack = [
+        item.title,
+        item.source,
+        item.kind,
+        item.date,
+        item.quote,
+        item.note,
+        item.id
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      for (var i = 0; i < tokens.length; i++) {
+        if (haystack.indexOf(tokens[i]) === -1) return false;
       }
-      card.appendChild(meta);
-      card.appendChild(el('h3', 'project-title', item.title || 'Untitled'));
-      if (item.source) card.appendChild(el('p', 'project-tagline', item.source));
-      if (item.quote) {
-        var bq = el('blockquote', 'translation-quote', item.quote);
-        card.appendChild(bq);
-      }
-      if (item.note) card.appendChild(el('p', 'project-summary', item.note));
-      if (item.file || item.url) {
-        var links = el('div', 'project-links');
-        if (item.file && item.id) {
-          var pageBtn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
-          pageBtn.href = 'read.html?id=' + encodeURIComponent(item.id);
-          links.appendChild(pageBtn);
+      return true;
+    }
 
-          var dlBtn = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
-          dlBtn.href = item.file;
-          dlBtn.setAttribute('download', '');
-          links.appendChild(dlBtn);
-        } else if (item.file) {
-          var readBtn = el('button', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
-          readBtn.type = 'button';
-          readBtn.addEventListener('click', function () {
-            openTextReader(item);
+    function highlightCard(anchorId) {
+      var target = document.getElementById(anchorId);
+      if (!target) return;
+      target.classList.remove('is-highlighted');
+      void target.offsetWidth;
+      target.classList.add('is-highlighted');
+      window.setTimeout(function () {
+        target.classList.remove('is-highlighted');
+      }, 1500);
+    }
+
+    function draw(rawQuery) {
+      var q = (rawQuery || '').trim();
+      var tokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+      var filtered = allItems.filter(function (item) {
+        return matchesQuery(item, tokens);
+      });
+
+      if (searchClear) {
+        searchClear.hidden = q.length === 0;
+      }
+
+      if (countEl) {
+        if (allItems.length === 0) {
+          countEl.textContent = 'Coming soon';
+        } else if (tokens.length > 0) {
+          countEl.textContent = filtered.length + ' of ' + allItems.length;
+        } else {
+          countEl.textContent = allItems.length + (allItems.length === 1 ? ' entry' : ' entries');
+        }
+      }
+
+      if (tocCount) {
+        tocCount.textContent = filtered.length > 0 ? String(filtered.length) : '0';
+      }
+
+      /* Render sidebar Table of Contents */
+      if (tocNav) {
+        tocNav.textContent = '';
+        if (filtered.length === 0) {
+          tocNav.appendChild(
+            el('p', 'toc-empty', allItems.length === 0 ? 'No entries yet.' : 'No matching entries.')
+          );
+        } else {
+          var ol = el('ol', 'toc-list');
+          filtered.forEach(function (item, idx) {
+            var li = el('li', 'toc-item');
+            var anchorId = entryAnchorId(item, idx);
+
+            var link = el('a', 'toc-link');
+            link.href = '#' + anchorId;
+            var numStr = (idx + 1) < 10 ? '0' + (idx + 1) : String(idx + 1);
+            link.appendChild(el('span', 'toc-num', numStr));
+            link.appendChild(el('span', 'toc-text', item.title || 'Untitled'));
+            link.addEventListener('click', function () {
+              highlightCard(anchorId);
+            });
+            li.appendChild(link);
+
+            if (item.file && item.id) {
+              var openLink = el('a', 'toc-read-icon', '↗');
+              openLink.href = 'read.html?id=' + encodeURIComponent(item.id);
+              openLink.title = 'Open reader: ' + (item.title || 'Translation');
+              openLink.setAttribute('aria-label', 'Open reader for ' + (item.title || 'Translation'));
+              li.appendChild(openLink);
+            }
+
+            ol.appendChild(li);
           });
-          links.appendChild(readBtn);
-
-          var dlBtn2 = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
-          dlBtn2.href = item.file;
-          dlBtn2.setAttribute('download', '');
-          links.appendChild(dlBtn2);
-        } else if (item.url) {
-          var btn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
-          btn.href = item.url;
-          if (/^https?:\/\//.test(item.url)) {
-            btn.target = '_blank';
-            btn.rel = 'noopener noreferrer';
-          }
-          links.appendChild(btn);
+          tocNav.appendChild(ol);
         }
-        if (item.originalPostUrl) {
-          var origBtn = el('a', 'btn btn-secondary btn-sm', 'Original Post (X)');
-          origBtn.href = item.originalPostUrl;
-          origBtn.target = '_blank';
-          origBtn.rel = 'noopener noreferrer';
-          links.appendChild(origBtn);
-        }
-        card.appendChild(links);
       }
-      grid.appendChild(card);
+
+      /* Render translation cards */
+      container.textContent = '';
+      if (allItems.length === 0) {
+        var box = el('div', 'empty-state');
+        box.appendChild(el('h3', 'empty-title', 'Nothing published here yet'));
+        box.appendChild(
+          el(
+            'p',
+            'empty-desc',
+            'Plain-text (.txt) translated works, chapters, excerpts, and quotes will appear here as they are added to translations/texts/.'
+          )
+        );
+        var back = el('a', 'btn btn-secondary btn-sm', '← Back to Projects');
+        back.href = '../#projects';
+        box.appendChild(back);
+        container.appendChild(box);
+        return;
+      }
+
+      if (filtered.length === 0) {
+        var noRes = el('div', 'empty-state');
+        noRes.appendChild(el('h3', 'empty-title', 'No matching translations'));
+        noRes.appendChild(el('p', 'empty-desc', 'No entries matched "' + q + '".'));
+        var resetBtn = el('button', 'btn btn-secondary btn-sm', 'Clear search');
+        resetBtn.type = 'button';
+        resetBtn.addEventListener('click', function () {
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          draw('');
+        });
+        noRes.appendChild(resetBtn);
+        container.appendChild(noRes);
+        return;
+      }
+
+      var grid = el('div', 'translations-grid');
+      filtered.forEach(function (item, idx) {
+        var card = el('article', 'translation-card');
+        card.id = entryAnchorId(item, idx);
+
+        var meta = el('div', 'project-meta');
+        if (item.kind) meta.appendChild(el('span', 'project-category', item.kind));
+        if (item.date) {
+          var st = el('span', 'project-status');
+          st.textContent = item.date;
+          meta.appendChild(st);
+        }
+        card.appendChild(meta);
+        card.appendChild(el('h3', 'project-title', item.title || 'Untitled'));
+        if (item.source) card.appendChild(el('p', 'project-tagline', item.source));
+        if (item.quote) {
+          var bq = el('blockquote', 'translation-quote', item.quote);
+          card.appendChild(bq);
+        }
+        if (item.note) card.appendChild(el('p', 'project-summary', item.note));
+        if (item.file || item.url) {
+          var links = el('div', 'project-links');
+          if (item.file && item.id) {
+            var pageBtn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+            pageBtn.href = 'read.html?id=' + encodeURIComponent(item.id);
+            links.appendChild(pageBtn);
+
+            var dlBtn = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
+            dlBtn.href = item.file;
+            dlBtn.setAttribute('download', '');
+            links.appendChild(dlBtn);
+          } else if (item.file) {
+            var readBtn = el('button', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+            readBtn.type = 'button';
+            readBtn.addEventListener('click', function () {
+              openTextReader(item);
+            });
+            links.appendChild(readBtn);
+
+            var dlBtn2 = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
+            dlBtn2.href = item.file;
+            dlBtn2.setAttribute('download', '');
+            links.appendChild(dlBtn2);
+          } else if (item.url) {
+            var btn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+            btn.href = item.url;
+            if (/^https?:\/\//.test(item.url)) {
+              btn.target = '_blank';
+              btn.rel = 'noopener noreferrer';
+            }
+            links.appendChild(btn);
+          }
+          if (item.originalPostUrl) {
+            var origBtn = el('a', 'btn btn-secondary btn-sm', 'Original Post (X)');
+            origBtn.href = item.originalPostUrl;
+            origBtn.target = '_blank';
+            origBtn.rel = 'noopener noreferrer';
+            links.appendChild(origBtn);
+          }
+          card.appendChild(links);
+        }
+        grid.appendChild(card);
+      });
+      container.appendChild(grid);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        draw(searchInput.value);
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          draw('');
+        }
+      });
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        searchInput.focus();
+        draw('');
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (
+        e.key === '/' &&
+        searchInput &&
+        document.activeElement !== searchInput &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')
+      ) {
+        e.preventDefault();
+        searchInput.focus();
+      }
     });
-    container.appendChild(grid);
+
+    draw('');
   }
 
   function renderReaderPage() {

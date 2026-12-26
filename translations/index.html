@@ -51,16 +51,42 @@
     </section>
 
     <section class="projects-section" aria-labelledby="translations-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="translations-heading" class="section-title">Archive</h2>
-            <p class="section-sub">Translated works and selected quotes.</p>
-          </div>
-          <span id="translations-count" class="count-pill"></span>
-        </div>
+      <div class="container translations-container">
+        <div class="translations-layout">
+          <aside class="toc-sidebar" aria-label="Table of contents">
+            <details id="toc-details" class="toc-box" open>
+              <summary class="toc-summary">
+                <span class="toc-heading">Table of Contents</span>
+                <span id="toc-count" class="toc-count"></span>
+              </summary>
+              <nav id="translations-toc" class="toc-nav" aria-label="Translations table of contents"></nav>
+            </details>
+          </aside>
 
-        <div id="translations-list"></div>
+          <div class="translations-main">
+            <div class="section-head">
+              <div>
+                <h2 id="translations-heading" class="section-title">Archive</h2>
+                <p class="section-sub">Translated works and selected quotes.</p>
+              </div>
+              <span id="translations-count" class="count-pill"></span>
+            </div>
+
+            <div class="search-bar" role="search">
+              <input
+                id="translations-search"
+                class="search-input"
+                type="search"
+                placeholder="Search translations by title, series, author, or quote…"
+                autocomplete="off"
+                aria-label="Search translations"
+              >
+              <button id="translations-search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div id="translations-list"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
