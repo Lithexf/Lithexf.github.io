@@ -421,14 +421,17 @@
     var params = new URLSearchParams(window.location.search);
     var wantedId = params.get('id');
     var item = null;
+    var itemIndex = -1;
     for (var i = 0; i < items.length; i++) {
       if (items[i].id === wantedId) {
         item = items[i];
+        itemIndex = i;
         break;
       }
     }
     if (!item && items.length > 0 && !wantedId) {
       item = items[0];
+      itemIndex = 0;
     }
 
     var titleEl = document.getElementById('page-title');
@@ -568,6 +571,26 @@
         }
       });
     });
+
+    /* Prev / Next chapter navigation */
+    var chapterNav = document.getElementById('page-chapter-nav');
+    if (chapterNav && itemIndex >= 0 && items.length > 1) {
+      var prevItem = itemIndex > 0 ? items[itemIndex - 1] : null;
+      var nextItem = itemIndex + 1 < items.length ? items[itemIndex + 1] : null;
+      if (prevItem || nextItem) {
+        chapterNav.hidden = false;
+        if (prevItem) {
+          var prevLink = el('a', 'btn btn-secondary btn-sm reader-nav-prev', '← ' + prevItem.title);
+          prevLink.href = 'read.html?id=' + encodeURIComponent(prevItem.id);
+          chapterNav.appendChild(prevLink);
+        }
+        if (nextItem) {
+          var nextLink = el('a', 'btn btn-primary btn-sm reader-nav-next', nextItem.title + ' →');
+          nextLink.href = 'read.html?id=' + encodeURIComponent(nextItem.id);
+          chapterNav.appendChild(nextLink);
+        }
+      }
+    }
 
     /* Lazy-load saved original page scans only if user opens the disclosure */
     if (scansWrap && scansList && Array.isArray(item.pageImages) && item.pageImages.length > 0) {

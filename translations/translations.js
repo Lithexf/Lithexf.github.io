@@ -7,6 +7,33 @@
  */
 window.LITHEXF_TRANSLATIONS = [
   {
+    id: 'mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive',
+    title: 'Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 1 "Lucy and Clive"',
+    kind: 'Light Novel · JP -> EN',
+    date: '2026-11-17',
+    source: 'Rifujin na Magonote — Mushoku Tensei: Redundancy Vol. 4 · Part 1: Lucy\'s Melancholy',
+    quote:
+      '"It\'s a shame that I won\'t be able to end up with Clive, but if that is my role, I will simply fulfill it to perfection."',
+    note:
+      'English translation of Chapter 1 ("Lucy and Clive") from Part 1: Lucy\'s Melancholy — 11 pages, no honorifics.',
+    file: 'texts/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive.txt',
+    originalPostUrl: 'https://x.com/ogblynz/status/2122741514086297603',
+    pageImages: [
+      { label: 'Page 1', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-01.png' },
+      { label: 'Page 2', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-02.png' },
+      { label: 'Page 3', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-03.png' },
+      { label: 'Page 4', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-04.png' },
+      { label: 'Page 5', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-05.png' },
+      { label: 'Page 6', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-06.png' },
+      { label: 'Page 7', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-07.png' },
+      { label: 'Page 8', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-08.png' },
+      { label: 'Page 9', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-09.png' },
+      { label: 'Page 10', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-10.png' },
+      { label: 'Page 11', src: 'images/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive/page-11.png' }
+    ],
+    linkLabel: 'Read Chapter'
+  },
+  {
     id: 'mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri',
     title: 'Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 2 "Yaki Onigiri"',
     kind: 'Light Novel · JP -> EN',
