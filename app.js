@@ -231,10 +231,74 @@
     });
   }
 
+  function renderTranslations() {
+    var container = document.getElementById('translations-list');
+    var countEl = document.getElementById('translations-count');
+    if (!container) return;
+
+    var items = Array.isArray(window.LITHEXF_TRANSLATIONS) ? window.LITHEXF_TRANSLATIONS : [];
+    if (countEl) {
+      countEl.textContent = items.length === 0
+        ? 'Coming soon'
+        : items.length + (items.length === 1 ? ' entry' : ' entries');
+    }
+
+    if (items.length === 0) {
+      var box = el('div', 'empty-state');
+      box.appendChild(el('h3', 'empty-title', 'Nothing published here yet'));
+      box.appendChild(
+        el(
+          'p',
+          'empty-desc',
+          'Translated works, chapters, excerpts, and quotes will be collected on this page as they are uploaded.'
+        )
+      );
+      var back = el('a', 'btn btn-secondary btn-sm', '← Back to Projects');
+      back.href = '../#projects';
+      box.appendChild(back);
+      container.appendChild(box);
+      return;
+    }
+
+    var grid = el('div', 'translations-grid');
+    items.forEach(function (item) {
+      var card = el('article', 'translation-card');
+      var meta = el('div', 'project-meta');
+      if (item.kind) meta.appendChild(el('span', 'project-category', item.kind));
+      if (item.date) {
+        var st = el('span', 'project-status');
+        st.textContent = item.date;
+        meta.appendChild(st);
+      }
+      card.appendChild(meta);
+      card.appendChild(el('h3', 'project-title', item.title || 'Untitled'));
+      if (item.source) card.appendChild(el('p', 'project-tagline', item.source));
+      if (item.quote) {
+        var bq = el('blockquote', 'translation-quote', item.quote);
+        card.appendChild(bq);
+      }
+      if (item.note) card.appendChild(el('p', 'project-summary', item.note));
+      if (item.url) {
+        var links = el('div', 'project-links');
+        var btn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+        btn.href = item.url;
+        if (/^https?:\/\//.test(item.url)) {
+          btn.target = '_blank';
+          btn.rel = 'noopener noreferrer';
+        }
+        links.appendChild(btn);
+        card.appendChild(links);
+      }
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  }
+
   var yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
   renderProjects();
+  renderTranslations();
 })();

@@ -13,10 +13,13 @@ Personal showcase website for **Lithexf**, hosted for free on **GitHub Pages** a
 
 ```text
 Lithexf.github.io
-├── index.html          page structure
+├── index.html          home page & featured projects
 ├── styles.css          dark/light theme styling
-├── app.js              renders project cards, theme toggle, screenshot zoom
-└── projects.js         <-- edit this file to add or update projects
+├── app.js              renders project & translation cards, theme toggle
+├── projects.js         <-- edit this file to add or update projects
+└── translations/
+    ├── index.html      translations landing page (/translations/)
+    └── translations.js <-- edit this file to publish translated works & quotes
 ```
 
 ## How to add a new project

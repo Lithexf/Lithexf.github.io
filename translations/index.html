@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translations — Lithexf</title>
+  <meta name="description" content="Translated works, excerpts, and quotes by Lithexf.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181d'/%3E%3Cpath d='M10 8h4v13h8v3.5H10V8z' fill='%23e8ebf0'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lithexf-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Lithexf home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lithexf</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../#projects">Projects</a>
+        <a class="nav-link is-active" href="./" aria-current="page">Translations</a>
+        <a class="nav-link" href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch color theme" title="Toggle dark / light theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="container intro-inner">
+        <h1 class="intro-title">Translations</h1>
+        <p class="intro-handle">Works, excerpts, and quotes translated by Lithexf</p>
+        <div class="intro-actions">
+          <a class="btn btn-secondary" href="../">← Home</a>
+          <a class="btn btn-secondary" href="../#projects">Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" aria-labelledby="translations-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="translations-heading" class="section-title">Archive</h2>
+            <p class="section-sub">Translated works and selected quotes.</p>
+          </div>
+          <span id="translations-count" class="count-pill"></span>
+        </div>
+
+        <div id="translations-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Lithexf</span>
+      <div class="footer-links">
+        <a href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Lithexf/Lithexf.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
