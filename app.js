@@ -1,0 +1,240 @@
+(function () {
+  'use strict';
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (typeof text === 'string') node.textContent = text;
+    return node;
+  }
+
+  /* ---- Theme toggle ---- */
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeLabel = themeBtn ? themeBtn.querySelector('.theme-label') : null;
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeLabel) {
+      themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('lithexf-theme', theme);
+      } catch (e) {}
+    }
+  }
+
+  var initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(initialTheme, false);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  /* ---- Lightbox ---- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxClose = document.getElementById('lightbox-close');
+  var lightboxBackdrop = lightbox ? lightbox.querySelector('.lightbox-backdrop') : null;
+
+  function openLightbox(src, alt, caption) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    if (lightboxCaption) lightboxCaption.textContent = caption || alt || '';
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightboxImg.src = '';
+    document.body.style.overflow = '';
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  /* ---- Render featured projects ---- */
+  function buildScreenshotPanel(project) {
+    var media = el('div', 'project-media');
+    var activeIdx = 0;
+
+    var frame = el('div', 'shot-frame');
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('tabindex', '0');
+    frame.setAttribute('aria-label', 'Open full-size screenshot for ' + project.name);
+
+    var img = el('img', 'shot-img');
+    img.loading = 'lazy';
+    frame.appendChild(img);
+
+    var tabsBar = el('div', 'shot-tabs');
+    var tabGroup = el('div', 'shot-tab-group');
+    var buttons = [];
+
+    function selectShot(index) {
+      activeIdx = index;
+      var shot = project.screenshots[index];
+      img.src = shot.src;
+      img.alt = shot.alt || project.name;
+      buttons.forEach(function (b, idx) {
+        b.classList.toggle('is-active', idx === index);
+        b.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+      });
+    }
+
+    project.screenshots.forEach(function (shot, idx) {
+      var btn = el('button', 'shot-tab', shot.label);
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        selectShot(idx);
+      });
+      buttons.push(btn);
+      tabGroup.appendChild(btn);
+    });
+
+    function triggerZoom() {
+      var shot = project.screenshots[activeIdx];
+      openLightbox(shot.src, shot.alt, project.name + ' — ' + shot.label);
+    }
+
+    frame.addEventListener('click', triggerZoom);
+    frame.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerZoom();
+      }
+    });
+
+    tabsBar.appendChild(tabGroup);
+    tabsBar.appendChild(el('span', 'shot-hint', 'Click image to zoom'));
+
+    media.appendChild(frame);
+    media.appendChild(tabsBar);
+    selectShot(0);
+    return media;
+  }
+
+  function buildPipelinePanel(project) {
+    var media = el('div', 'project-media');
+    var box = el('div', 'pipeline-box');
+
+    var header = el('div', 'pipeline-header');
+    header.appendChild(el('span', '', project.pipeline.title));
+    if (project.pipeline.badge) {
+      header.appendChild(el('span', '', project.pipeline.badge));
+    }
+    box.appendChild(header);
+
+    var list = el('ol', 'pipeline-steps');
+    project.pipeline.steps.forEach(function (step, idx) {
+      var li = el('li', 'pipeline-step');
+      li.appendChild(el('span', 'step-num', String(idx + 1)));
+      var textWrap = el('div', '');
+      textWrap.appendChild(el('span', 'step-title', step.title));
+      textWrap.appendChild(el('span', 'step-detail', step.detail));
+      li.appendChild(textWrap);
+      list.appendChild(li);
+    });
+
+    box.appendChild(list);
+    media.appendChild(box);
+    return media;
+  }
+
+  function renderProjects() {
+    var listEl = document.getElementById('project-list');
+    var countEl = document.getElementById('project-count');
+    var projects = Array.isArray(window.LITHEXF_PROJECTS) ? window.LITHEXF_PROJECTS : [];
+
+    if (countEl) {
+      countEl.textContent = projects.length + (projects.length === 1 ? ' project' : ' projects');
+    }
+    if (!listEl) return;
+
+    projects.forEach(function (project) {
+      var card = el('article', 'project-card');
+      card.id = project.id || '';
+
+      var body = el('div', 'project-body');
+
+      var meta = el('div', 'project-meta');
+      if (project.category) {
+        meta.appendChild(el('span', 'project-category', project.category));
+      }
+      if (project.status) {
+        var status = el('span', 'project-status');
+        status.appendChild(el('span', 'status-dot'));
+        status.appendChild(document.createTextNode(project.status));
+        meta.appendChild(status);
+      }
+      body.appendChild(meta);
+
+      body.appendChild(el('h3', 'project-title', project.name));
+      if (project.tagline) {
+        body.appendChild(el('p', 'project-tagline', project.tagline));
+      }
+      if (project.summary) {
+        body.appendChild(el('p', 'project-summary', project.summary));
+      }
+
+      if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+        var ul = el('ul', 'project-highlights');
+        project.highlights.forEach(function (item) {
+          ul.appendChild(el('li', '', item));
+        });
+        body.appendChild(ul);
+      }
+
+      if (Array.isArray(project.tags) && project.tags.length > 0) {
+        var tags = el('div', 'tag-row');
+        project.tags.forEach(function (t) {
+          tags.appendChild(el('span', 'tag', t));
+        });
+        body.appendChild(tags);
+      }
+
+      var links = el('div', 'project-links');
+      if (project.repoUrl) {
+        var repoBtn = el('a', 'btn btn-primary btn-sm', 'View on GitHub');
+        repoBtn.href = project.repoUrl;
+        repoBtn.target = '_blank';
+        repoBtn.rel = 'noopener noreferrer';
+        links.appendChild(repoBtn);
+      }
+      if (project.secondaryLink && project.secondaryLink.url) {
+        var secBtn = el('a', 'btn btn-secondary btn-sm', project.secondaryLink.label);
+        secBtn.href = project.secondaryLink.url;
+        secBtn.target = '_blank';
+        secBtn.rel = 'noopener noreferrer';
+        links.appendChild(secBtn);
+      }
+      body.appendChild(links);
+      card.appendChild(body);
+
+      if (Array.isArray(project.screenshots) && project.screenshots.length > 0) {
+        card.appendChild(buildScreenshotPanel(project));
+      } else if (project.pipeline && Array.isArray(project.pipeline.steps)) {
+        card.appendChild(buildPipelinePanel(project));
+      }
+
+      listEl.appendChild(card);
+    });
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  renderProjects();
+})();
