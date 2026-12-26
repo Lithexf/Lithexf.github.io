@@ -21,3 +21,6 @@ window.LITHEXF_TRANSLATIONS = [
    * }
    */
 ];
+
+
+https://x.com/ogblynz/status/2125267844531449926?s=19
