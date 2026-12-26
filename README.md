@@ -16,9 +16,7 @@ Lithexf.github.io
 ├── index.html          page structure
 ├── styles.css          dark/light theme styling
 ├── app.js              renders project cards, theme toggle, screenshot zoom
-├── projects.js         <-- edit this file to add or update projects
-└── assets/
-    └── beyondstats/    screenshots for BeyondStats
+└── projects.js         <-- edit this file to add or update projects
 ```
 
 ## How to add a new project

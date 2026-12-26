@@ -164,7 +164,7 @@ a {
 
 /* Intro */
 .intro {
-  padding: 64px 0 48px;
+  padding: 48px 0 36px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -173,34 +173,28 @@ a {
   margin-left: 0;
 }
 
-.eyebrow {
-  margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
 .intro-title {
-  margin: 0 0 14px;
+  margin: 0 0 6px;
   font-size: clamp(32px, 5vw, 44px);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
-.intro-desc {
-  margin: 0 0 26px;
-  font-size: 17px;
+.intro-handle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
   color: var(--text-muted);
-  max-width: 60ch;
 }
 
-.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.intro-handle a {
+  color: inherit;
+  transition: color 140ms ease;
+}
+
+.intro-handle a:hover {
+  color: var(--text);
 }
 
 /* Buttons */
