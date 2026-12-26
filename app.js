@@ -369,7 +369,16 @@
       if (item.note) card.appendChild(el('p', 'project-summary', item.note));
       if (item.file || item.url) {
         var links = el('div', 'project-links');
-        if (item.file) {
+        if (item.file && item.id) {
+          var pageBtn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
+          pageBtn.href = 'read.html?id=' + encodeURIComponent(item.id);
+          links.appendChild(pageBtn);
+
+          var dlBtn = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
+          dlBtn.href = item.file;
+          dlBtn.setAttribute('download', '');
+          links.appendChild(dlBtn);
+        } else if (item.file) {
           var readBtn = el('button', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
           readBtn.type = 'button';
           readBtn.addEventListener('click', function () {
@@ -377,10 +386,10 @@
           });
           links.appendChild(readBtn);
 
-          var dlBtn = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
-          dlBtn.href = item.file;
-          dlBtn.setAttribute('download', '');
-          links.appendChild(dlBtn);
+          var dlBtn2 = el('a', 'btn btn-secondary btn-sm', 'Download .txt');
+          dlBtn2.href = item.file;
+          dlBtn2.setAttribute('download', '');
+          links.appendChild(dlBtn2);
         } else if (item.url) {
           var btn = el('a', 'btn btn-primary btn-sm', item.linkLabel || 'Read');
           btn.href = item.url;
@@ -390,11 +399,172 @@
           }
           links.appendChild(btn);
         }
+        if (item.originalPostUrl) {
+          var origBtn = el('a', 'btn btn-secondary btn-sm', 'Original Post (X)');
+          origBtn.href = item.originalPostUrl;
+          origBtn.target = '_blank';
+          origBtn.rel = 'noopener noreferrer';
+          links.appendChild(origBtn);
+        }
         card.appendChild(links);
       }
       grid.appendChild(card);
     });
     container.appendChild(grid);
+  }
+
+  function renderReaderPage() {
+    var contentEl = document.getElementById('page-content');
+    if (!contentEl) return;
+
+    var items = Array.isArray(window.LITHEXF_TRANSLATIONS) ? window.LITHEXF_TRANSLATIONS : [];
+    var params = new URLSearchParams(window.location.search);
+    var wantedId = params.get('id');
+    var item = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === wantedId) {
+        item = items[i];
+        break;
+      }
+    }
+    if (!item && items.length > 0 && !wantedId) {
+      item = items[0];
+    }
+
+    var titleEl = document.getElementById('page-title');
+    var sourceEl = document.getElementById('page-source');
+    var metaRow = document.getElementById('page-meta-row');
+    var dlLink = document.getElementById('page-download-txt');
+    var postLink = document.getElementById('page-source-post');
+    var scansWrap = document.getElementById('page-scans-wrap');
+    var scansList = document.getElementById('page-scans-list');
+
+    if (!item) {
+      if (titleEl) titleEl.textContent = 'Translation not found';
+      contentEl.textContent = '';
+      contentEl.appendChild(el('p', 'reader-loading', 'The requested translation entry could not be found.'));
+      return;
+    }
+
+    document.title = item.title + ' — Lithexf';
+    if (titleEl) titleEl.textContent = item.title;
+    if (sourceEl) sourceEl.textContent = item.source || '';
+
+    if (metaRow) {
+      metaRow.textContent = '';
+      if (item.kind) metaRow.appendChild(el('span', 'project-category', item.kind));
+      if (item.date) {
+        var st = el('span', 'project-status');
+        st.textContent = item.date;
+        metaRow.appendChild(st);
+      }
+    }
+
+    if (dlLink && item.file) {
+      dlLink.href = item.file;
+      dlLink.hidden = false;
+    }
+    if (postLink && item.originalPostUrl) {
+      postLink.href = item.originalPostUrl;
+      postLink.hidden = false;
+    }
+
+    /* Reader typography preferences (persisted in localStorage) */
+    var fontBtn = document.getElementById('page-font-style');
+    var decBtn = document.getElementById('page-font-dec');
+    var incBtn = document.getElementById('page-font-inc');
+    var fontScale = 0;
+    var useSerif = true;
+
+    try {
+      var savedSerif = localStorage.getItem('lithexf-reader-serif');
+      if (savedSerif === 'false') useSerif = false;
+      var savedScale = parseInt(localStorage.getItem('lithexf-reader-scale') || '0', 10);
+      if (!isNaN(savedScale) && savedScale >= -3 && savedScale <= 6) fontScale = savedScale;
+    } catch (e) {}
+
+    function applyReaderPrefs(persist) {
+      contentEl.classList.toggle('is-serif', useSerif);
+      if (fontBtn) fontBtn.textContent = useSerif ? 'Sans' : 'Serif';
+      if (fontScale === 0) {
+        contentEl.style.fontSize = '';
+      } else {
+        contentEl.style.fontSize = (17 + fontScale) + 'px';
+      }
+      if (persist) {
+        try {
+          localStorage.setItem('lithexf-reader-serif', String(useSerif));
+          localStorage.setItem('lithexf-reader-scale', String(fontScale));
+        } catch (e) {}
+      }
+    }
+
+    applyReaderPrefs(false);
+    if (fontBtn) {
+      fontBtn.addEventListener('click', function () {
+        useSerif = !useSerif;
+        applyReaderPrefs(true);
+      });
+    }
+    if (decBtn) {
+      decBtn.addEventListener('click', function () {
+        fontScale = Math.max(-3, fontScale - 1);
+        applyReaderPrefs(true);
+      });
+    }
+    if (incBtn) {
+      incBtn.addEventListener('click', function () {
+        fontScale = Math.min(6, fontScale + 1);
+        applyReaderPrefs(true);
+      });
+    }
+
+    /* Render cached plain-text (.txt) into responsive semantic paragraphs */
+    loadTextFile(item.file, function (err, text) {
+      contentEl.textContent = '';
+      if (err) {
+        contentEl.appendChild(
+          el('p', 'reader-loading', 'Could not load ' + item.file + ' (' + err.message + ').')
+        );
+        return;
+      }
+      var blocks = text
+        .replace(/\r\n/g, '\n')
+        .trim()
+        .split(/\n{2,}/);
+
+      blocks.forEach(function (block, idx) {
+        var clean = block.trim();
+        if (!clean) return;
+        if (idx === 0 && clean.length < 90 && !/[.!?]$/.test(clean)) {
+          contentEl.appendChild(el('h2', 'reader-doc-heading', clean));
+        } else if (idx === blocks.length - 1 && clean.length < 90 && /\d{4}/.test(clean)) {
+          contentEl.appendChild(el('p', 'reader-doc-signature', clean));
+        } else {
+          contentEl.appendChild(el('p', '', clean));
+        }
+      });
+    });
+
+    /* Lazy-load saved original page scans only if user opens the disclosure */
+    if (scansWrap && scansList && Array.isArray(item.pageImages) && item.pageImages.length > 0) {
+      scansWrap.hidden = false;
+      var scansLoaded = false;
+      scansWrap.addEventListener('toggle', function () {
+        if (!scansWrap.open || scansLoaded) return;
+        scansLoaded = true;
+        item.pageImages.forEach(function (imgInfo) {
+          var fig = el('figure', 'reader-scan-figure');
+          fig.appendChild(el('figcaption', '', imgInfo.label || 'Page'));
+          var im = el('img', '');
+          im.loading = 'lazy';
+          im.src = imgInfo.src;
+          im.alt = item.title + ' — ' + (imgInfo.label || 'Page');
+          fig.appendChild(im);
+          scansList.appendChild(fig);
+        });
+      });
+    }
   }
 
   var yearEl = document.getElementById('year');
@@ -404,4 +574,5 @@
 
   renderProjects();
   renderTranslations();
+  renderReaderPage();
 })();

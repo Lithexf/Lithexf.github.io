@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reader — Translations — Lithexf</title>
+  <meta name="description" content="Translated work by Lithexf (twitter.com/ogblynz).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181d'/%3E%3Cpath d='M10 8h4v13h8v3.5H10V8z' fill='%23e8ebf0'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lithexf-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Lithexf home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lithexf</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../#projects">Projects</a>
+        <a class="nav-link is-active" href="./">Translations</a>
+        <a class="nav-link" href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch color theme" title="Toggle dark / light theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="reader-page-main">
+    <div class="reader-page-container">
+      <div class="reader-toolbar">
+        <a class="btn btn-secondary btn-sm" href="./">← All Translations</a>
+        <div class="reader-controls">
+          <button id="page-font-style" class="reader-ctrl-btn" type="button" title="Toggle serif / sans font">Serif</button>
+          <button id="page-font-dec" class="reader-ctrl-btn" type="button" aria-label="Decrease text size" title="Smaller text">A-</button>
+          <button id="page-font-inc" class="reader-ctrl-btn" type="button" aria-label="Increase text size" title="Larger text">A+</button>
+          <a id="page-download-txt" class="reader-ctrl-btn" href="#" download hidden>TXT</a>
+          <a id="page-source-post" class="reader-ctrl-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>X Post</a>
+        </div>
+      </div>
+
+      <article id="reader-article" class="reader-article">
+        <header class="reader-article-head">
+          <div id="page-meta-row" class="project-meta"></div>
+          <h1 id="page-title" class="reader-article-title">Loading…</h1>
+          <p id="page-source" class="reader-article-source"></p>
+          <p class="reader-article-credit">
+            Translated by Lithexf (<a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>)
+          </p>
+        </header>
+
+        <div id="page-content" class="reader-article-body">
+          <p class="reader-loading">Loading translation…</p>
+        </div>
+
+        <details id="page-scans-wrap" class="reader-scans" hidden>
+          <summary class="reader-scans-summary">View original uploaded page images</summary>
+          <div id="page-scans-list" class="reader-scans-list"></div>
+        </details>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Lithexf</span>
+      <div class="footer-links">
+        <a href="./">Translations</a>
+        <a href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
