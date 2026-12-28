@@ -88,5 +88,20 @@ window.LITHEXF_TRANSLATIONS = [
       }
     ],
     linkLabel: 'Read Afterword'
+  },
+  {
+    id: 'mushoku-tensei-ss-the-wood-carved-pendant',
+    title: 'Mushoku Tensei — Autograph Session Commemoration SS: "The Wood-Carved Pendant"',
+    kind: 'Short story · JP -> EN',
+    date: '2026-12-28',
+    source: 'Rifujin na Magonote — MF Books Autograph Session Commemoration SS (サイン会開催記念SS「木彫りのペンダント」)',
+    quote:
+      '"If we keep passing these pendants down, even after we\'re all gone, our children and grandchildren will know they\'re related by blood and help each other out. Isn\'t that wonderful?"',
+    note:
+      'English translation of Rifujin na Magonote\'s autograph session commemoration short story about Lucy, Sylphie, and the family custom behind the wood-carved pendant.',
+    file: 'texts/mushoku-tensei-ss-the-wood-carved-pendant.txt',
+    originalPostUrl: 'https://note.com/mfbooks/n/n74c65461369a',
+    originalPostLabel: 'Original source (note.com)',
+    linkLabel: 'Read short story'
   }
 ];

@@ -254,6 +254,7 @@
     }
     if (postLink && item.originalPostUrl) {
       postLink.href = item.originalPostUrl;
+      postLink.textContent = item.originalPostLabel || 'Original post (X)';
       postLink.hidden = false;
     }
 
