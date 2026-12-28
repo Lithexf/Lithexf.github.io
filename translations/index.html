@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Translations — Lithexf</title>
-  <meta name="description" content="Translated works, excerpts, and quotes by Lithexf.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181d'/%3E%3Cpath d='M10 8h4v13h8v3.5H10V8z' fill='%23e8ebf0'/%3E%3C/svg%3E">
+  <meta name="description" content="Works, excerpts, and quotes translated by Lithexf (twitter.com/ogblynz).">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
   <script>
     (function () {
       try {
@@ -16,127 +20,175 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=4">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../" aria-label="Lithexf home">
-        <span class="brand-mark" aria-hidden="true">L</span>
-        <span class="brand-name">Lithexf</span>
-      </a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="nav-link" href="../#projects">Projects</a>
-        <a class="nav-link is-active" href="./" aria-current="page">Translations</a>
-        <a class="nav-link" href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch color theme" title="Toggle dark / light theme">
-          <span class="theme-icon" aria-hidden="true"></span>
-          <span class="theme-label">Light</span>
-        </button>
+  <div class="page">
+    <div class="side">
+      <header class="site-header">
+        <a class="site-name" href="../">Lithexf</a>
+        <p class="site-handle">
+          <a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>
+        </p>
+      </header>
+
+      <nav class="site-nav" aria-label="Site navigation">
+        <ul>
+          <li><a href="../">Projects</a></li>
+          <li><a href="./" aria-current="page">Translations</a></li>
+          <li><a href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-control">
+        <button id="theme-toggle" type="button" hidden>Switch to dark theme</button>
+      </div>
+
+      <nav class="side-toc" aria-label="Table of contents">
+        <p class="side-toc-title">Table of contents <span id="toc-count" class="side-toc-count">(3)</span></p>
+        <ol id="translations-toc" class="toc-list">
+          <li><a href="#entry-mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive">Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 1 "Lucy and Clive"</a></li>
+          <li><a href="#entry-mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri">Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 2 "Yaki Onigiri"</a></li>
+          <li><a href="#entry-mushoku-tensei-redundancy-vol4-afterword">Mushoku Tensei: Redundancy Vol. 4 — Afterword</a></li>
+        </ol>
       </nav>
     </div>
-  </header>
 
-  <main id="top">
-    <section class="intro">
-      <div class="container intro-inner">
-        <h1 class="intro-title">Translations</h1>
-        <p class="intro-handle">Works, excerpts, and quotes translated by Lithexf (<a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>)</p>
-        <div class="intro-actions">
-          <a class="btn btn-secondary" href="../">← Home</a>
-          <a class="btn btn-secondary" href="../#projects">Projects</a>
-        </div>
+    <main id="main" class="content">
+      <div class="page-head">
+        <h1>Translations</h1>
+        <p class="page-head-sub">
+          Works, excerpts, and quotes translated by Lithexf (<a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>)
+        </p>
       </div>
-    </section>
 
-    <section class="projects-section" aria-labelledby="translations-heading">
-      <div class="container translations-container">
-        <div class="translations-layout">
-          <aside class="toc-sidebar" aria-label="Table of contents">
-            <details id="toc-details" class="toc-box" open>
-              <summary class="toc-summary">
-                <span class="toc-heading">Table of Contents</span>
-                <span id="toc-count" class="toc-count"></span>
-              </summary>
-              <nav id="translations-toc" class="toc-nav" aria-label="Translations table of contents"></nav>
-            </details>
-          </aside>
+      <figure class="achievement-figure">
+        <img
+          src="images/mt-commemorative-message.jpg"
+          alt="Martin藤川's message featured on the official Mushoku Tensei Commemorative Message Board"
+        >
+        <figcaption>
+          "I discovered the web novel in 2020 and was deeply moved by Rudeus's journey of living his life to the fullest without regrets. Sensei's words — 'Reach out a hand to those left behind' — are a treasure that changed the way I live. Thank you for the greatest story. Please visit Europe someday! I'm also looking forward to Old Dragon's Tale." — Martin藤川
+        </figcaption>
+      </figure>
 
-          <div class="translations-main">
-            <figure class="achievement-banner">
-              <img
-                class="achievement-img"
-                src="images/mt-commemorative-message.jpg"
-                alt="Martin藤川's message featured on the official Mushoku Tensei Commemorative Message Board"
-              >
-              <figcaption class="achievement-caption">
-                "I discovered the web novel in 2020 and was deeply moved by Rudeus's journey of living his life to the fullest without regrets. Sensei's words — 'Reach out a hand to those left behind' — are a treasure that changed the way I live. Thank you for the greatest story. Please visit Europe someday! I'm also looking forward to Old Dragon's Tale." — Martin藤川
-              </figcaption>
-            </figure>
+      <hr class="rule-thick">
 
-            <div class="section-head">
-              <div>
-                <h2 id="translations-heading" class="section-title">Archive</h2>
-                <p class="section-sub">Translated works and selected quotes.</p>
-              </div>
-              <span id="translations-count" class="count-pill"></span>
-            </div>
+      <section id="archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading" class="section-heading">Archive</h2>
+        <p class="section-note">Translated works and selected quotes. Each entry can be read in the browser or downloaded as plain <code>.txt</code>.</p>
 
-            <div class="search-bar" role="search">
-              <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-              <input
-                id="translations-search"
-                class="search-input"
-                type="search"
-                placeholder="Search here"
-                autocomplete="off"
-                aria-label="Search translations"
-              >
-              <button id="translations-search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
-            </div>
-
-            <div id="translations-list"></div>
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="search-label" for="translations-search">Search translations</label>
+          <div class="search-row">
+            <input
+              id="translations-search"
+              type="search"
+              placeholder="Search here"
+              autocomplete="off"
+            >
+            <button id="translations-search-clear" type="button" hidden>Clear search</button>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
+          <p id="translations-count" class="search-status" aria-live="polite">3 entries</p>
+        </form>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; <span id="year">2026</span> Lithexf</span>
-      <div class="footer-links">
+        <ul id="translations-list" class="entry-list">
+          <li id="entry-mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive" class="entry" data-search="mushoku tensei redundancy vol 4 part 1 ch 1 lucy and clive light novel jp en 2026-11-17 rifujin na magonote lucy melancholy shame end up role fulfill perfection 11 pages no honorifics">
+            <article class="entry-grid">
+              <div class="entry-date">
+                <time datetime="2026-11-17">2026-11-17</time>
+              </div>
+              <div class="entry-body">
+                <h3 class="entry-title">
+                  <a href="read.html?id=mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive">Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 1 "Lucy and Clive"</a>
+                </h3>
+                <p class="entry-meta">Light novel · JP to EN · Rifujin na Magonote — Mushoku Tensei: Redundancy Vol. 4 · Part 1: Lucy's Melancholy</p>
+                <blockquote class="entry-quote">
+                  "It's a shame that I won't be able to end up with Clive, but if that is my role, I will simply fulfill it to perfection."
+                </blockquote>
+                <p class="entry-desc">
+                  English translation of Chapter 1 ("Lucy and Clive") from Part 1: Lucy's Melancholy — 11 pages, no honorifics.
+                </p>
+                <p class="entry-links">
+                  <a href="read.html?id=mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive">Read chapter</a>
+                  <a href="texts/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive.txt" download>Download .txt</a>
+                  <a href="https://x.com/ogblynz/status/2122741514086297603" target="_blank" rel="noopener noreferrer">Original post (X)</a>
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <li id="entry-mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri" class="entry" data-search="mushoku tensei redundancy vol 4 part 1 ch 2 yaki onigiri grilled rice balls light novel jp en 2026-11-19 rifujin na magonote lucy melancholy miso soup fortunate illustration 12 pages">
+            <article class="entry-grid">
+              <div class="entry-date">
+                <time datetime="2026-11-19">2026-11-19</time>
+              </div>
+              <div class="entry-body">
+                <h3 class="entry-title">
+                  <a href="read.html?id=mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri">Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 2 "Yaki Onigiri"</a>
+                </h3>
+                <p class="entry-meta">Light novel · JP to EN · Rifujin na Magonote — Mushoku Tensei: Redundancy Vol. 4 · Part 1: Lucy's Melancholy</p>
+                <blockquote class="entry-quote">
+                  "In a place like this, eating rice balls and drinking miso soup. It began to feel like an extraordinarily fortunate thing."
+                </blockquote>
+                <p class="entry-desc">
+                  English translation of Chapter 2 ("Grilled Rice Balls" / Yaki Onigiri) from Part 1: Lucy's Melancholy, complete with the inline B&amp;W illustration (12 pages total).
+                </p>
+                <p class="entry-links">
+                  <a href="read.html?id=mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri">Read chapter</a>
+                  <a href="texts/mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri.txt" download>Download .txt</a>
+                  <a href="https://x.com/ogblynz/status/2123535766471204893" target="_blank" rel="noopener noreferrer">Original post (X)</a>
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <li id="entry-mushoku-tensei-redundancy-vol4-afterword" class="entry" data-search="mushoku tensei redundancy vol 4 afterword jp en 2026-11-25 rifujin na magonote final volume choices rudeus lucy 12 years">
+            <article class="entry-grid">
+              <div class="entry-date">
+                <time datetime="2026-11-25">2026-11-25</time>
+              </div>
+              <div class="entry-body">
+                <h3 class="entry-title">
+                  <a href="read.html?id=mushoku-tensei-redundancy-vol4-afterword">Mushoku Tensei: Redundancy Vol. 4 — Afterword</a>
+                </h3>
+                <p class="entry-meta">Afterword · JP to EN · Rifujin na Magonote — Mushoku Tensei: Redundancy Vol. 4 (Final Volume)</p>
+                <blockquote class="entry-quote">
+                  "One of the themes of Mushoku Tensei is 'There is no single correct answer in life.' Life is a continuous series of choices, and people live by constantly making choices."
+                </blockquote>
+                <p class="entry-desc">
+                  English translation of Rifujin na Magonote-sensei's closing afterword for the final volume of Redundancy, reflecting on writing Lucy's story and concluding Rudeus's journey after 12 years.
+                </p>
+                <p class="entry-links">
+                  <a href="read.html?id=mushoku-tensei-redundancy-vol4-afterword">Read afterword</a>
+                  <a href="texts/mushoku-tensei-redundancy-vol4-afterword.txt" download>Download .txt</a>
+                  <a href="https://x.com/ogblynz/status/2125267844531449926" target="_blank" rel="noopener noreferrer">Original post (X)</a>
+                </p>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div id="translations-empty" class="empty-message" hidden>
+          <p id="translations-empty-text">No matching translations.</p>
+          <button id="translations-empty-reset" type="button">Clear search</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made by Lithexf. Last updated <time datetime="2026-12-28">2026-12-28</time>.</p>
+      <p class="footer-links">
+        <a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>
         <a href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Lithexf/Lithexf.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Plain-text (.txt) reader modal with local session caching -->
-  <div id="text-reader" class="lightbox" role="dialog" aria-modal="true" aria-label="Translation reader" hidden>
-    <div class="lightbox-backdrop"></div>
-    <div class="reader-dialog">
-      <div class="reader-bar">
-        <div class="reader-heading">
-          <span id="reader-title" class="reader-title"></span>
-          <span id="reader-meta" class="reader-meta"></span>
-        </div>
-        <div class="reader-controls">
-          <button id="reader-font-dec" class="reader-ctrl-btn" type="button" aria-label="Decrease font size" title="Smaller text">A-</button>
-          <button id="reader-font-inc" class="reader-ctrl-btn" type="button" aria-label="Increase font size" title="Larger text">A+</button>
-          <a id="reader-raw" class="reader-ctrl-btn" href="#" download title="Download plain .txt">TXT</a>
-          <button id="reader-close" class="lightbox-close" type="button" aria-label="Close reader">&times;</button>
-        </div>
-      </div>
-      <div id="reader-body" class="reader-body"></div>
-    </div>
+        <a href="https://github.com/Lithexf/Lithexf.github.io" target="_blank" rel="noopener noreferrer">Source repository</a>
+      </p>
+    </footer>
   </div>
 
-  <script src="translations.js?v=3"></script>
-  <script src="../app.js?v=3"></script>
+  <script src="translations.js"></script>
+  <script src="../app.js"></script>
 </body>
 </html>

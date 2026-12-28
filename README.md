@@ -1,36 +1,34 @@
 # Lithexf.github.io
 
-Personal showcase website for **Lithexf**, hosted for free on **GitHub Pages** at:
+Personal showcase and translations website for **Lithexf**, hosted on **GitHub Pages** at:
 
 **https://lithexf.github.io/**
 
-## How GitHub Pages works here
+## Design & stack
 
-- Any public repository named `<username>.github.io` (`Lithexf.github.io`) is automatically served by GitHub Pages at `https://<username>.github.io/`.
-- There is no build step, server, or framework required — plain HTML, CSS, and vanilla JavaScript deploy directly from the `main` branch in ~1 minute after every push.
+- Hand-written static HTML and one stylesheet ([`css/site.css`](css/site.css)) following the Plain Page notebook layout (`Atkinson Hyperlegible`, flat light/dark palette via `prefers-color-scheme`, zero frameworks, zero build step).
+- Works with JavaScript turned off; [`app.js`](app.js) progressively enhances live search filtering, the cached `.txt` translation reader, text-size controls, and manual light/dark switching.
 
 ## Project layout
 
 ```text
 Lithexf.github.io
-├── index.html          home page & featured projects
-├── styles.css          dark/light theme & responsive reader styling
-├── app.js              renders project & translation cards, cached .txt reader, theme toggle
-├── projects.js         <-- edit this file to add or update projects
+├── index.html          home page and featured projects
+├── 404.html            custom not-found page (root-relative paths)
+├── css/site.css        single stylesheet (light & dark themes, responsive layout)
+├── img/favicon.svg     square Lithexf favicon
+├── app.js              progressive enhancement (search, cached .txt reader, theme button)
+├── projects.js         reference project metadata
+├── .nojekyll           disables Jekyll processing on GitHub Pages
 └── translations/
-    ├── index.html      translations index (/translations/)
-    ├── read.html       responsive phone/desktop reader (/translations/read.html?id=...)
-    ├── translations.js <-- edit this file to list published .txt translations & quotes
-    ├── texts/          <-- plain-text (.txt) translation files
-    └── images/         <-- archived original page images
+    ├── index.html      translations archive, achievement header, search, and TOC
+    ├── read.html       responsive plain-text reader (/translations/read.html?id=...)
+    ├── translations.js reader metadata and original page image index
+    ├── draft.txt       private queue of links to translate later (not shown on site)
+    ├── texts/          plain-text (.txt) translation files
+    └── images/         archived original page images and achievement photo
 ```
 
-## How to add a new project
+## Publishing
 
-1. *(Optional)* Put screenshots into `assets/<project-name>/`.
-2. Open [`projects.js`](projects.js) (locally or right in GitHub's web editor) and add a new entry to `window.LITHEXF_PROJECTS`.
-3. Commit and push to `main` — GitHub Pages automatically updates **https://lithexf.github.io/** within a minute.
-
-## Preview locally
-
-Just double-click `index.html` in your file manager — no local web server needed.
+GitHub Pages deploys automatically from `main` (`/`, root) within about a minute of pushing.

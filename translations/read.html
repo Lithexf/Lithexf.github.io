@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reader — Translations — Lithexf</title>
   <meta name="description" content="Translated work by Lithexf (twitter.com/ogblynz).">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181d'/%3E%3Cpath d='M10 8h4v13h8v3.5H10V8z' fill='%23e8ebf0'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
   <script>
     (function () {
       try {
@@ -16,76 +20,87 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=3">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../" aria-label="Lithexf home">
-        <span class="brand-mark" aria-hidden="true">L</span>
-        <span class="brand-name">Lithexf</span>
-      </a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="nav-link" href="../#projects">Projects</a>
-        <a class="nav-link is-active" href="./">Translations</a>
-        <a class="nav-link" href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch color theme" title="Toggle dark / light theme">
-          <span class="theme-icon" aria-hidden="true"></span>
-          <span class="theme-label">Light</span>
-        </button>
+  <div class="page">
+    <div class="side">
+      <header class="site-header">
+        <a class="site-name" href="../">Lithexf</a>
+        <p class="site-handle">
+          <a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>
+        </p>
+      </header>
+
+      <nav class="site-nav" aria-label="Site navigation">
+        <ul>
+          <li><a href="../">Projects</a></li>
+          <li><a href="./" aria-current="page">Translations</a></li>
+          <li><a href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
       </nav>
-    </div>
-  </header>
 
-  <main id="top" class="reader-page-main">
-    <div class="reader-page-container">
-      <div class="reader-toolbar">
-        <a class="btn btn-secondary btn-sm" href="./">← All Translations</a>
-        <div class="reader-controls">
-          <button id="page-font-style" class="reader-ctrl-btn" type="button" title="Toggle serif / sans font">Serif</button>
-          <button id="page-font-dec" class="reader-ctrl-btn" type="button" aria-label="Decrease text size" title="Smaller text">A-</button>
-          <button id="page-font-inc" class="reader-ctrl-btn" type="button" aria-label="Increase text size" title="Larger text">A+</button>
-          <a id="page-download-txt" class="reader-ctrl-btn" href="#" download hidden>TXT</a>
-          <a id="page-source-post" class="reader-ctrl-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>X Post</a>
+      <div class="theme-control">
+        <button id="theme-toggle" type="button" hidden>Switch to dark theme</button>
+      </div>
+    </div>
+
+    <main id="main" class="content">
+      <div class="reader-actions">
+        <button id="page-font-dec" type="button" hidden>Smaller text</button>
+        <button id="page-font-inc" type="button" hidden>Larger text</button>
+        <button id="page-font-reset" type="button" hidden>Reset text size</button>
+        <div class="reader-actions-links">
+          <a href="./">All translations</a>
+          <a id="page-download-txt" href="texts/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive.txt" download hidden>Download .txt</a>
+          <a id="page-source-post" href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer" hidden>Original post (X)</a>
         </div>
       </div>
 
-      <article id="reader-article" class="reader-article">
-        <header class="reader-article-head">
-          <div id="page-meta-row" class="project-meta"></div>
-          <h1 id="page-title" class="reader-article-title">Loading…</h1>
-          <p id="page-source" class="reader-article-source"></p>
-          <p class="reader-article-credit">
+      <article id="reader-article">
+        <div class="reader-article-head">
+          <p id="page-meta-line" class="reader-meta-line"></p>
+          <h1 id="page-title">Translations reader</h1>
+          <p id="page-source" class="page-head-sub"></p>
+          <p class="reader-credit">
             Translated by Lithexf (<a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>)
           </p>
-        </header>
+        </div>
 
-        <div id="page-content" class="reader-article-body">
-          <p class="reader-loading">Loading translation…</p>
+        <div id="page-content" class="reader-body">
+          <noscript>
+            <p>JavaScript is turned off. You can open any translation directly as a plain text file:</p>
+            <ul>
+              <li><a href="texts/mushoku-tensei-redundancy-vol4-ch1-lucy-and-clive.txt">Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 1 "Lucy and Clive" (.txt)</a></li>
+              <li><a href="texts/mushoku-tensei-redundancy-vol4-ch2-yaki-onigiri.txt">Mushoku Tensei: Redundancy Vol. 4 — Part 1, Ch. 2 "Yaki Onigiri" (.txt)</a></li>
+              <li><a href="texts/mushoku-tensei-redundancy-vol4-afterword.txt">Mushoku Tensei: Redundancy Vol. 4 — Afterword (.txt)</a></li>
+            </ul>
+          </noscript>
         </div>
 
         <details id="page-scans-wrap" class="reader-scans" hidden>
-          <summary class="reader-scans-summary">View original uploaded page images</summary>
+          <summary>View original uploaded page images</summary>
           <div id="page-scans-list" class="reader-scans-list"></div>
         </details>
 
         <nav id="page-chapter-nav" class="reader-chapter-nav" aria-label="Chapter navigation" hidden></nav>
       </article>
-    </div>
-  </main>
+    </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; <span id="year">2026</span> Lithexf</span>
-      <div class="footer-links">
+    <footer class="site-footer">
+      <p>Made by Lithexf. Last updated <time datetime="2026-12-28">2026-12-28</time>.</p>
+      <p class="footer-links">
         <a href="./">Translations</a>
+        <a href="https://twitter.com/ogblynz" target="_blank" rel="noopener noreferrer">twitter.com/ogblynz</a>
         <a href="https://github.com/Lithexf" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
+        <a href="https://github.com/Lithexf/Lithexf.github.io" target="_blank" rel="noopener noreferrer">Source repository</a>
+      </p>
+    </footer>
+  </div>
 
-  <script src="translations.js?v=3"></script>
-  <script src="../app.js?v=3"></script>
+  <script src="translations.js"></script>
+  <script src="../app.js"></script>
 </body>
 </html>
