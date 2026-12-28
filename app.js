@@ -199,10 +199,63 @@
     applyFilter(searchInput.value);
   }
 
-  /* ---- Translation reader page (/translations/read.html?id=...) ---- */
+  /* ---- Reader text-size controls (shared by static pages & read.html) ---- */
+  function initReaderFontControls(contentEl) {
+    var decBtn = document.getElementById('page-font-dec');
+    var incBtn = document.getElementById('page-font-inc');
+    var resetBtn = document.getElementById('page-font-reset');
+    if (!decBtn || !incBtn || !resetBtn) return;
+
+    var fontScale = 0;
+    try {
+      var savedScale = parseInt(localStorage.getItem('lithexf-reader-scale') || '0', 10);
+      if (!isNaN(savedScale) && savedScale >= -3 && savedScale <= 6) {
+        fontScale = savedScale;
+      }
+    } catch (e) {}
+
+    function applyFontScale(persist) {
+      if (fontScale === 0) {
+        contentEl.style.fontSize = '';
+      } else {
+        contentEl.style.fontSize = (1.125 + fontScale * 0.08).toFixed(3) + 'rem';
+      }
+      if (persist) {
+        try {
+          localStorage.setItem('lithexf-reader-scale', String(fontScale));
+        } catch (e) {}
+      }
+    }
+
+    decBtn.hidden = false;
+    incBtn.hidden = false;
+    resetBtn.hidden = false;
+    applyFontScale(false);
+
+    decBtn.addEventListener('click', function () {
+      fontScale = Math.max(-3, fontScale - 1);
+      applyFontScale(true);
+    });
+    incBtn.addEventListener('click', function () {
+      fontScale = Math.min(6, fontScale + 1);
+      applyFontScale(true);
+    });
+    resetBtn.addEventListener('click', function () {
+      fontScale = 0;
+      applyFontScale(true);
+    });
+  }
+
+  /* ---- Translation reader page (static <id>.html or legacy read.html?id=...) ---- */
   function initReaderPage() {
     var contentEl = document.getElementById('page-content');
     if (!contentEl) return;
+
+    initReaderFontControls(contentEl);
+
+    if (contentEl.getAttribute('data-static-rendered') === 'true') {
+      return;
+    }
 
     var items = Array.isArray(window.LITHEXF_TRANSLATIONS) ? window.LITHEXF_TRANSLATIONS : [];
     var params = new URLSearchParams(window.location.search);
@@ -256,52 +309,6 @@
       postLink.href = item.originalPostUrl;
       postLink.textContent = item.originalPostLabel || 'Original post (X)';
       postLink.hidden = false;
-    }
-
-    /* Text size controls */
-    var decBtn = document.getElementById('page-font-dec');
-    var incBtn = document.getElementById('page-font-inc');
-    var resetBtn = document.getElementById('page-font-reset');
-    var fontScale = 0;
-
-    try {
-      var savedScale = parseInt(localStorage.getItem('lithexf-reader-scale') || '0', 10);
-      if (!isNaN(savedScale) && savedScale >= -3 && savedScale <= 6) {
-        fontScale = savedScale;
-      }
-    } catch (e) {}
-
-    function applyFontScale(persist) {
-      if (fontScale === 0) {
-        contentEl.style.fontSize = '';
-      } else {
-        contentEl.style.fontSize = (1.125 + fontScale * 0.08).toFixed(3) + 'rem';
-      }
-      if (persist) {
-        try {
-          localStorage.setItem('lithexf-reader-scale', String(fontScale));
-        } catch (e) {}
-      }
-    }
-
-    if (decBtn && incBtn && resetBtn) {
-      decBtn.hidden = false;
-      incBtn.hidden = false;
-      resetBtn.hidden = false;
-      applyFontScale(false);
-
-      decBtn.addEventListener('click', function () {
-        fontScale = Math.max(-3, fontScale - 1);
-        applyFontScale(true);
-      });
-      incBtn.addEventListener('click', function () {
-        fontScale = Math.min(6, fontScale + 1);
-        applyFontScale(true);
-      });
-      resetBtn.addEventListener('click', function () {
-        fontScale = 0;
-        applyFontScale(true);
-      });
     }
 
     /* Load cached .txt and render paragraphs + inline figures */
@@ -366,12 +373,12 @@
         chapterNav.hidden = false;
         if (prevItem) {
           var prevLink = el('a', '', 'Previous: ' + prevItem.title);
-          prevLink.href = 'read.html?id=' + encodeURIComponent(prevItem.id);
+          prevLink.href = encodeURIComponent(prevItem.id) + '.html';
           chapterNav.appendChild(prevLink);
         }
         if (nextItem) {
           var nextLink = el('a', '', 'Next: ' + nextItem.title);
-          nextLink.href = 'read.html?id=' + encodeURIComponent(nextItem.id);
+          nextLink.href = encodeURIComponent(nextItem.id) + '.html';
           chapterNav.appendChild(nextLink);
         }
       }
